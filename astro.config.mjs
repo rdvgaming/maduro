@@ -13,6 +13,7 @@ export default defineConfig({
     define: {
       "import.meta.env.ASTRO_BASE_PATH": JSON.stringify(base),
     },
+    assetsInclude: ["**/*.glb"],
   },
   integrations: [
     starlight({

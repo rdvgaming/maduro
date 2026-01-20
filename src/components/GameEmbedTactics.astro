@@ -1,0 +1,223 @@
+---
+// GameEmbed component - embeds the Maduro Tactics game (3D isometric)
+---
+
+<div id="game-container">
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="ui">
+    <div id="title">MADURO TACTICS</div>
+    <div id="instructions">Use Arrow Keys or WASD to move</div>
+    <div id="position">Position: <span id="pos-display">6, 6</span></div>
+  </div>
+
+  <div id="game-over" style="display: none;">
+    <h1>GAME OVER</h1>
+    <p>You survived <span id="moves-count">0</span> moves!</p>
+    <p>Press R to restart</p>
+  </div>
+
+  <div id="touch-controls">
+    <div id="dpad">
+      <button id="btn-up" class="dpad-btn">&#9650;</button>
+      <div id="dpad-middle">
+        <button id="btn-left" class="dpad-btn">&#9664;</button>
+        <div id="dpad-center"></div>
+        <button id="btn-right" class="dpad-btn">&#9654;</button>
+      </div>
+      <button id="btn-down" class="dpad-btn">&#9660;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { GameManager } from "../lib/maduro-tactics/game-manager";
+
+  new GameManager();
+</script>
+
+
+<style>
+  /* Hide Starlight header when game is present */
+  :global(body:has(#game-container)) :global(header.header) {
+    display: none;
+  }
+
+  /* Remove body margins when game is present */
+  :global(body:has(#game-container)) {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #1a2f1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+
+  #gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #ui {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #fff;
+    font-size: 16px;
+    text-shadow: 2px 2px 4px #000;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  #ui > div {
+    margin: 5px 0;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  #title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #cc0000;
+    text-shadow: 2px 2px 4px #000, 0 0 10px rgba(204, 0, 0, 0.5);
+  }
+
+  #instructions {
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  #position {
+    font-size: 14px;
+    color: #7fff7f;
+  }
+
+  #game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: #ff0000;
+    padding: 40px;
+    border: 5px solid #ff0000;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 20;
+  }
+
+  #game-over h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px #000;
+  }
+
+  #game-over p {
+    font-size: 24px;
+    color: #fff;
+    margin: 10px 0;
+  }
+
+  /* Touch D-Pad Controls */
+  #touch-controls {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    display: none;
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  #dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: auto;
+  }
+
+  #dpad-middle {
+    display: flex;
+    align-items: center;
+  }
+
+  #dpad-center {
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+  }
+
+  .dpad-btn {
+    width: 50px;
+    height: 50px;
+    background: rgba(204, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    touch-action: manipulation;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .dpad-btn:active {
+    background: rgba(204, 0, 0, 0.9);
+    transform: scale(0.95);
+  }
+
+  @media (max-width: 768px) {
+    #touch-controls {
+      display: block;
+    }
+
+    #ui {
+      font-size: 14px;
+    }
+
+    #title {
+      font-size: 18px;
+    }
+
+    #instructions {
+      font-size: 12px;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    #touch-controls {
+      bottom: 10px;
+      left: 10px;
+    }
+
+    .dpad-btn {
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+    }
+
+    #dpad-center {
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>
